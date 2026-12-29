@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Video & MP3 Downloader</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-icon">🎬</div>
+            <div class="header-text">
+                <h1>YouTube Media Downloader</h1>
+                <p>Download MP4 Video or MP3 Audio with quality selection</p>
+            </div>
+        </header>
+
+        <!-- Main Card -->
+        <main class="main-card">
+            <!-- URL Input -->
+            <div class="input-section">
+                <label for="urlInput">YouTube Link (Video or Shorts)</label>
+                <div class="input-group">
+                    <input type="text" id="urlInput" placeholder="https://www.youtube.com/watch?v=... or shorts URL" autocomplete="off">
+                    <button id="fetchBtn" onclick="fetchInfo()">
+                        <span id="fetchBtnText">🔍 Fetch Info</span>
+                        <div id="fetchSpinner" class="spinner hidden"></div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Video Info Preview (Initially Hidden) -->
+            <div id="videoCard" class="video-card hidden">
+                <div class="thumb-wrapper">
+                    <img id="videoThumb" src="" alt="Thumbnail">
+                </div>
+                <div class="video-details">
+                    <h2 id="videoTitle">Video Title</h2>
+                    <div class="badges-row">
+                        <span id="videoChannel" class="badge">📺 Channel</span>
+                        <span id="videoDuration" class="badge">⏱️ 00:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Options Section -->
+            <div class="options-grid">
+                <div class="option-group">
+                    <label>Format</label>
+                    <div class="format-toggle">
+                        <button class="toggle-btn active" id="btnFmtMP4" onclick="selectFormat('MP4')">📹 MP4 (Video)</button>
+                        <button class="toggle-btn" id="btnFmtMP3" onclick="selectFormat('MP3')">🎵 MP3 (Audio)</button>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <label for="qualitySelect">Quality Choice</label>
+                    <select id="qualitySelect">
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- Save Destination -->
+            <div class="input-section">
+                <label for="savePathInput">Save Location</label>
+                <div class="input-group">
+                    <input type="text" id="savePathInput" value="{{ default_dir }}">
+                    <button class="secondary-btn" onclick="openFolder()">📂 Open Folder</button>
+                </div>
+            </div>
+
+            <!-- Progress & Download Button -->
+            <div class="download-section">
+                <button id="downloadBtn" class="download-btn" onclick="startDownload()">
+                    ⬇️ DOWNLOAD NOW
+                </button>
+
+                <div id="progressBox" class="progress-box hidden">
+                    <div class="progress-track">
+                        <div id="progressBar" class="progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <div class="status-row">
+                        <span id="statusText">Ready to download</span>
+                        <span id="percentText">0%</span>
+                    </div>
+                    <div id="metricsText" class="metrics-row"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
